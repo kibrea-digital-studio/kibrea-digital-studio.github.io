@@ -16,12 +16,11 @@
       --border: #e2e8f0;
       --soft: #f8fafc;
       --radius: 16px;
-      --shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
     }
 
     * {
       box-sizing: border-box;
-      scroll-behavior: smooth;
     }
 
     body {
@@ -30,6 +29,9 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     /* Navbar */
@@ -40,25 +42,28 @@
       background: rgba(15, 23, 42, 0.96);
       backdrop-filter: blur(10px);
       color: #ffffff;
-      padding: 12px 20px;
+      padding: 12px 16px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .nav-inner {
-      max-width: 1080px;
+      max-width: 1060px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .brand-link {
+    .brand-btn {
+      background: transparent;
+      border: 0;
       color: #ffffff;
-      text-decoration: none;
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 4px 6px;
     }
 
     .nav-tabs {
@@ -71,10 +76,10 @@
       background: transparent;
       color: #e2e8f0;
       border: 1px solid transparent;
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: 9px;
       cursor: pointer;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
       transition: 0.2s ease;
     }
@@ -89,65 +94,70 @@
       color: #ffffff;
     }
 
-    /* Hero */
+    /* Hero (শুধু Home ট্যাবে দেখাবে) */
     .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+      display: none;
+      background: linear-gradient(155deg, #0b1b4d 0%, #163a9c 55%, #1d5fd6 100%);
       color: #ffffff;
-      padding: 52px 20px 44px;
+      padding: 56px 20px 68px;
       text-align: center;
     }
 
+    .hero.active {
+      display: block;
+    }
+
     .hero-inner {
-      max-width: 820px;
+      max-width: 720px;
       margin: 0 auto;
     }
 
     .badge {
       display: inline-block;
       background: rgba(255, 255, 255, 0.16);
-      padding: 5px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 7px 18px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      margin-bottom: 12px;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
     }
 
     .hero h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.85rem, 4vw, 2.65rem);
-      line-height: 1.25;
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      line-height: 1.2;
+      font-weight: 800;
     }
 
     .hero p {
-      margin: 0 auto 22px;
-      max-width: 640px;
-      color: #dbeafe;
-      font-size: 1.03rem;
+      margin: 0 auto 28px;
+      max-width: 580px;
+      color: #e2e8f0;
+      font-size: 1.08rem;
     }
 
     .hero-actions {
       display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
     }
 
     .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 18px;
-      font-size: 0.94rem;
-      font-weight: 600;
+      width: 100%;
+      max-width: 340px;
+      border-radius: 12px;
+      padding: 13px 20px;
+      font-size: 1rem;
+      font-weight: 700;
       cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       transition: 0.2s ease;
     }
 
     .btn-primary {
       background: #ffffff;
-      color: var(--primary);
+      color: #0b1b4d;
+      border: 0;
     }
 
     .btn-primary:hover {
@@ -155,27 +165,33 @@
     }
 
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
     .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.22);
     }
 
-    /* Container */
+    /* Main Container */
     .container {
-      max-width: 1080px;
-      margin: -24px auto 36px;
+      flex: 1;
+      width: 100%;
+      max-width: 1060px;
+      margin: 24px auto 36px;
       padding: 0 16px;
+    }
+
+    .container.has-hero {
+      margin-top: -32px;
     }
 
     .page-panel {
       display: none;
       background: var(--surface);
       border-radius: var(--radius);
-      padding: 28px;
+      padding: 24px;
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
     }
@@ -185,47 +201,47 @@
     }
 
     .section-head {
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
 
     .section-head h2 {
       margin: 0 0 4px;
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       color: var(--primary);
     }
 
     .section-head p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
     /* Services */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
     }
 
     .card {
       background: var(--soft);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 20px;
+      padding: 18px;
     }
 
     .card h3 {
-      margin: 8px 0 8px;
-      font-size: 1.1rem;
+      margin: 6px 0 8px;
+      font-size: 1.08rem;
       color: var(--primary);
     }
 
     .card p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.93rem;
     }
 
     /* App Tabs */
@@ -243,7 +259,7 @@
       padding: 9px 14px;
       border-radius: 9px;
       cursor: pointer;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
     }
 
@@ -271,27 +287,18 @@
     }
 
     .frame-wrap {
-      position: relative;
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
       background: #ffffff;
-      min-height: 430px;
     }
 
     iframe {
       width: 100%;
-      height: 62vh;
+      height: 64vh;
       min-height: 430px;
       border: 0;
       display: block;
-    }
-
-    .fallback-box {
-      padding: 24px;
-      background: var(--soft);
-      border-top: 1px solid var(--border);
-      font-size: 0.94rem;
     }
 
     /* Contact */
@@ -300,7 +307,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 22px;
-      line-height: 1.8;
+      line-height: 1.85;
     }
 
     .fb-link {
@@ -329,8 +336,8 @@
       background: var(--primary);
       color: #cbd5e1;
       text-align: center;
-      padding: 24px 16px;
-      font-size: 0.92rem;
+      padding: 20px 16px;
+      font-size: 0.9rem;
     }
 
     footer strong {
@@ -342,17 +349,18 @@
 
   <header class="navbar">
     <div class="nav-inner">
-      <a class="brand-link" href="#services" data-nav="services">Kibrea Digital Studio</a>
+      <button class="brand-btn" data-nav="home">Kibrea Digital Studio</button>
       <nav class="nav-tabs" role="tablist">
-        <button class="nav-btn active" data-nav="services">সেবাসমূহ</button>
-        <button class="nav-btn" data-nav="apps">অ্যাপসমূহ ও Privacy Policy</button>
+        <button class="nav-btn active" data-nav="home">হোম</button>
+        <button class="nav-btn" data-nav="apps">অ্যাপ ও Privacy Policy</button>
         <button class="nav-btn" data-nav="contact">যোগাযোগের ঠিকানা</button>
         <button class="nav-btn" data-nav="terms">Terms &amp; Conditions</button>
       </nav>
     </div>
   </header>
 
-  <section class="hero">
+  <!-- শুধু Home ট্যাবে দেখাবে -->
+  <section id="hero-home" class="hero active">
     <div class="hero-inner">
       <span class="badge">Mobile Servicing &amp; Tech Solutions</span>
       <h1>Kibrea Digital Studio</h1>
@@ -366,13 +374,13 @@
     </div>
   </section>
 
-  <main class="container">
+  <main id="main-container" class="container has-hero">
 
-    <!-- সেবাসমূহ -->
-    <section id="panel-services" class="page-panel active">
+    <!-- ১. হোম (শুধু সেবাসমূহ) -->
+    <section id="panel-home" class="page-panel active">
       <div class="section-head">
         <h2>আমাদের সেবাসমূহ</h2>
-        <p>Kibrea Digital Studio-এর নিয়মিত সার্ভিসিং ও ডিজিটাল সাপোর্ট।</p>
+        <p>নিয়মিত মোবাইল সার্ভিসিং ও ডিজিটাল সাপোর্ট।</p>
       </div>
       <div class="grid">
         <div class="card">
@@ -393,50 +401,29 @@
       </div>
     </section>
 
-    <!-- অ্যাপসমূহ ও Privacy Policy -->
+    <!-- ২. অ্যাপসমূহ ও Privacy Policy -->
     <section id="panel-apps" class="page-panel">
       <div class="section-head">
         <h2>অ্যাপসমূহ ও Privacy Policy</h2>
-        <p>
-          নিচের ট্যাব থেকে অ্যাপ নির্বাচন করুন। গিটহাবে নতুন HTML ফাইল আপলোড করলে শুধু <code>data-file="..."</code> অংশে ফাইলের নাম বসিয়ে দিন।
-        </p>
       </div>
 
       <div class="app-tabs">
-        <button class="app-btn active"
-          data-name="Kibrea Video Player"
-          data-file="Terms-Conditions-Privacy-Policy-K,V,P.html"
-          data-summary="অফলাইন ভিডিও ও অডিও প্লেব্যাকের জন্য তৈরি। ডিভাইসের লোকাল ফাইল সরাসরি প্লে হয়।">
+        <button class="app-btn active" data-name="Kibrea Video Player" data-file="Terms-Conditions-Privacy-Policy-K,V,P.html">
           Kibrea Video Player
         </button>
-        <button class="app-btn"
-          data-name="Honda / Fonda Excavator"
-          data-file="fonda-excavator.html"
-          data-summary="এক্সকাভেটর সিমুলেশন ও কন্ট্রোল প্র্যাকটিস অ্যাপ।">
+        <button class="app-btn" data-name="Honda / Fonda Excavator" data-file="fonda-excavator.html">
           Honda / Fonda Excavator
         </button>
-        <button class="app-btn"
-          data-name="Muslim Prayer"
-          data-file="muslim-prayer.html"
-          data-summary="নামাজের সময়সূচি ও প্রয়োজনীয় ইসলামিক রেফারেন্স অ্যাপ।">
+        <button class="app-btn" data-name="Muslim Prayer" data-file="muslim-prayer.html">
           Muslim Prayer
         </button>
-        <button class="app-btn"
-          data-name="Kibrea Real Camera"
-          data-file="kibrea-real-camera.html"
-          data-summary="স্বাভাবিক ও কম প্রসেসিংযুক্ত ছবি তোলার ক্যামেরা অ্যাপ।">
+        <button class="app-btn" data-name="Kibrea Real Camera" data-file="kibrea-real-camera.html">
           Kibrea Real Camera
         </button>
-        <button class="app-btn"
-          data-name="Kibrea Offline YouTube"
-          data-file="kibrea-offline-youtube.html"
-          data-summary="স্থানীয় মিডিয়া ফাইল ক্যাটাগরাইজ ও প্লেব্যাক টুল।">
+        <button class="app-btn" data-name="Kibrea Offline YouTube" data-file="kibrea-offline-youtube.html">
           Kibrea Offline YouTube
         </button>
-        <button class="app-btn"
-          data-name="Smart Sound Controller"
-          data-file="smart-sound-controller.html"
-          data-summary="ভলিউম ও অডিও প্রোফাইল নিয়ন্ত্রণের ইউটিলিটি অ্যাপ।">
+        <button class="app-btn" data-name="Smart Sound Controller" data-file="smart-sound-controller.html">
           Smart Sound Controller
         </button>
       </div>
@@ -450,19 +437,13 @@
 
       <div class="frame-wrap">
         <iframe id="policy-frame" src="Terms-Conditions-Privacy-Policy-K,V,P.html" title="App Privacy Policy"></iframe>
-        <div class="fallback-box">
-          <strong>সারসংক্ষেপ:</strong> <span id="app-summary">অফলাইন ভিডিও ও অডিও প্লেব্যাকের জন্য তৈরি। ডিভাইসের লোকাল ফাইল সরাসরি প্লে হয়।</span>
-          <br />
-          <small>নোট: কোনো অ্যাপের আলাদা HTML ফাইল এখনো গিটহাবে আপলোড না হয়ে থাকলে ওপরের “নতুন ট্যাবে খুলুন” লিংকে 404 আসতে পারে; ফাইল আপলোড করলেই ভেতরে দেখাবে।</small>
-        </div>
       </div>
     </section>
 
-    <!-- যোগাযোগের ঠিকানা -->
+    <!-- ৩. যোগাযোগের ঠিকানা -->
     <section id="panel-contact" class="page-panel">
       <div class="section-head">
         <h2>যোগাযোগের ঠিকানা</h2>
-        <p>আমাদের ঠিকানা ও অফিসিয়াল ফেসবুক লিংক।</p>
       </div>
       <div class="contact-card">
         <div><strong>Developed &amp; Maintained by</strong></div>
@@ -475,11 +456,10 @@
       </div>
     </section>
 
-    <!-- Terms & Conditions -->
+    <!-- ৪. Terms & Conditions -->
     <section id="panel-terms" class="page-panel">
       <div class="section-head">
         <h2>Terms &amp; Conditions</h2>
-        <p>সেবা ও অ্যাপ ব্যবহারের সাধারণ শর্তাবলি।</p>
       </div>
       <ul class="terms-list">
         <li>এই ওয়েবসাইট ও অ্যাপগুলোর তথ্য সাধারণ ব্যবহার ও সেবার উদ্দেশ্যে প্রদান করা হয়েছে।</li>
@@ -499,33 +479,36 @@
     const navButtons = document.querySelectorAll('[data-nav]');
     const navTabs = document.querySelectorAll('.nav-btn');
     const panels = document.querySelectorAll('.page-panel');
+    const hero = document.getElementById('hero-home');
+    const mainContainer = document.getElementById('main-container');
 
-    function openSection(sectionId, updateHash = true) {
-      const target = document.getElementById('panel-' + sectionId);
-      if (!target) return;
+    function openTab(tabName, updateHash = true) {
+      const targetPanel = document.getElementById('panel-' + tabName);
+      if (!targetPanel) return;
 
       panels.forEach((p) => p.classList.remove('active'));
-      target.classList.add('active');
+      targetPanel.classList.add('active');
 
-      navTabs.forEach((b) => b.classList.toggle('active', b.dataset.nav === sectionId));
+      const isHome = tabName === 'home';
+      hero.classList.toggle('active', isHome);
+      mainContainer.classList.toggle('has-hero', isHome);
+
+      navTabs.forEach((b) => b.classList.toggle('active', b.dataset.nav === tabName));
 
       if (updateHash) {
-        history.replaceState(null, '', '#' + sectionId);
+        history.replaceState(null, '', '#' + tabName);
       }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     navButtons.forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        openSection(btn.dataset.nav, true);
-      });
+      btn.addEventListener('click', () => openTab(btn.dataset.nav, true));
     });
 
     const appBtns = document.querySelectorAll('.app-btn');
     const frame = document.getElementById('policy-frame');
     const appLabel = document.getElementById('app-label');
     const appDirect = document.getElementById('app-direct');
-    const appSummary = document.getElementById('app-summary');
 
     appBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -534,18 +517,16 @@
 
         const name = btn.dataset.name;
         const file = btn.dataset.file;
-        const summary = btn.dataset.summary;
 
         frame.src = file;
         appDirect.href = file;
         appLabel.innerHTML = 'বর্তমানে দেখাচ্ছে: <strong>' + name + '</strong>';
-        appSummary.textContent = summary;
       });
     });
 
     const initialHash = location.hash.replace('#', '');
     if (initialHash) {
-      openSection(initialHash, false);
+      openTab(initialHash, false);
     }
   </script>
 </body>
