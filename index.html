@@ -3,202 +3,312 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — Kibrea Digital Studio</title>
+  <title>Kibrea Digital Studio — Privacy Policy, Services & Terms</title>
   <style>
     :root {
-      --bg: #f3f5f8;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #1f2937;
-      --muted: #4b5563;
+      --text: #0f172a;
+      --muted: #475569;
       --accent: #0f172a;
-      --border: #e5e7eb;
-      --soft: #f8fafc;
+      --accent-soft: #e2e8f0;
+      --border: #cbd5e1;
+      --link: #2563eb;
     }
     * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       margin: 0;
       padding: 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
     }
-    .container {
-      max-width: 960px;
+    .wrap {
+      max-width: 980px;
       margin: 0 auto;
       background: var(--card);
-      padding: 24px;
       border-radius: 14px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
     }
-    .top-bar {
+    .header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
+      gap: 12px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
     }
-    .top-bar a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
+    .brand h1 {
+      margin: 0;
+      font-size: 1.55rem;
     }
-    h1 {
-      margin: 0 0 6px;
-      font-size: 1.65rem;
-    }
-    .subtitle {
-      margin: 0 0 18px;
+    .brand p {
+      margin: 2px 0 0;
       color: var(--muted);
       font-size: 0.95rem;
     }
-    .tabs {
+    .home-link {
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: 600;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+    .main-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
-    .tab-btn {
-      border: 1px solid #cbd5e1;
-      background: var(--soft);
+    .main-tab-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
       color: var(--text);
-      padding: 9px 14px;
+      padding: 10px 16px;
       border-radius: 9px;
       cursor: pointer;
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: all 0.15s ease;
+      font-weight: 600;
+      font-size: 0.95rem;
     }
-    .tab-btn:hover {
-      border-color: var(--accent);
-    }
-    .tab-btn.active {
+    .main-tab-btn.active {
       background: var(--accent);
       color: #ffffff;
       border-color: var(--accent);
     }
-    .frame-toolbar {
+    .panel {
+      display: none;
+    }
+    .panel.active {
+      display: block;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: #f8fafc;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+    .app-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+    .app-tab-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .app-tab-btn.active {
+      background: var(--link);
+      color: #ffffff;
+      border-color: var(--link);
+    }
+    .frame-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 10px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--muted);
     }
-    .open-link {
-      color: #2563eb;
-      text-decoration: none;
+    .frame-bar a {
+      color: var(--link);
       font-weight: 600;
-    }
-    .open-link:hover {
-      text-decoration: underline;
+      text-decoration: none;
     }
     .policy-frame {
       width: 100%;
-      height: 68vh;
+      height: 65vh;
       min-height: 420px;
       border: 1px solid var(--border);
       border-radius: 10px;
       background: #ffffff;
     }
-    .note-box {
-      margin-top: 18px;
-      padding: 14px 16px;
-      background: var(--soft);
+    .contact-card {
       border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.9rem;
+      border-radius: 12px;
+      padding: 20px;
+      background: #f8fafc;
+    }
+    .contact-card p {
+      margin: 6px 0;
+    }
+    .contact-card a {
+      color: var(--link);
+      word-break: break-all;
+    }
+    footer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
       color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="top-bar">
-      <a href="index.html">← হোমে ফিরে যান</a>
-      <strong>Kibrea Digital Studio</strong>
+  <div class="wrap">
+    <div class="header">
+      <div class="brand">
+        <h1>Kibrea Digital Studio</h1>
+        <p>Mobile Servicing &amp; Tech Solutions</p>
+      </div>
+      <a class="home-link" href="index.html">← হোমে ফিরে যান</a>
     </div>
 
-    <h1>Privacy Policy</h1>
-    <p class="subtitle">
-      নিচের ট্যাব থেকে যেকোনো অ্যাপ নির্বাচন করুন। প্রতিটি অ্যাপের আলাদা HTML প্রাইভেসি পলিসি ফাইল এখানে সরাসরি দেখাবে।
-    </p>
-
-    <!-- শুধু data-file="..." এর ভেতরে আপনার গিটহাবে আপলোড করা HTML ফাইলের নাম বসিয়ে দিন -->
-    <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-id="kibrea-video-player" data-name="Kibrea Video Player" data-file="Terms-Conditions-Privacy-Policy-K,V,P.html">
-        Kibrea Video Player
-      </button>
-      <button class="tab-btn" data-id="fonda-excavator" data-name="Honda / Fonda Excavator" data-file="fonda-excavator.html">
-        Honda / Fonda Excavator
-      </button>
-      <button class="tab-btn" data-id="muslim-prayer" data-name="Muslim Prayer" data-file="muslim-prayer.html">
-        Muslim Prayer
-      </button>
-      <button class="tab-btn" data-id="kibrea-real-camera" data-name="Kibrea Real Camera" data-file="kibrea-real-camera.html">
-        Kibrea Real Camera
-      </button>
-      <button class="tab-btn" data-id="kibrea-offline-youtube" data-name="Kibrea Offline YouTube" data-file="kibrea-offline-youtube.html">
-        Kibrea Offline YouTube
-      </button>
-      <button class="tab-btn" data-id="smart-sound-controller" data-name="Smart Sound Controller" data-file="smart-sound-controller.html">
-        Smart Sound Controller
-      </button>
+    <div class="main-tabs" role="tablist">
+      <button class="main-tab-btn active" data-panel="services">সেবাসমূহ</button>
+      <button class="main-tab-btn" data-panel="apps-policy">অ্যাপসমূহ ও Privacy Policy</button>
+      <button class="main-tab-btn" data-panel="contact">যোগাযোগের ঠিকানা</button>
+      <button class="main-tab-btn" data-panel="terms">Terms &amp; Conditions</button>
     </div>
 
-    <div class="frame-toolbar">
-      <span id="current-app-label">বর্তমানে দেখাচ্ছে: Kibrea Video Player</span>
-      <a id="open-direct-link" class="open-link" href="Terms-Conditions-Privacy-Policy-K,V,P.html" target="_blank" rel="noopener">
-        আলাদা ট্যাবে খুলুন ↗
-      </a>
-    </div>
+    <!-- ১. সেবাসমূহ -->
+    <section id="services" class="panel active">
+      <h2>আমাদের সেবাসমূহ</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>মোবাইল সার্ভিসিং ও হার্ডওয়্যার</h3>
+          <p>ডিসপ্লে, চার্জিং পোর্ট/সাব-বোর্ড, ব্যাটারি রিপ্লেসমেন্ট ও সাধারণ সার্কিট ট্রাবলশুটিং।</p>
+        </div>
+        <div class="card">
+          <h3>সফটওয়্যার ও সেটআপ</h3>
+          <p>অপারেটিং সিস্টেম সেটআপ, ব্যাকআপ সহায়তা ও প্রয়োজনীয় ইউটিলিটি কনফিগারেশন।</p>
+        </div>
+        <div class="card">
+          <h3>ডিজিটাল ও অ্যাপ সলিউশন</h3>
+          <p>অফলাইন মিডিয়া টুলস, সিমুলেশন প্রজেক্ট ও কাস্টম ওয়েব/অ্যান্ড্রয়েড অ্যাপ।</p>
+        </div>
+      </div>
+    </section>
 
-    <iframe id="policy-frame" class="policy-frame" src="Terms-Conditions-Privacy-Policy-K,V,P.html" title="App Privacy Policy"></iframe>
+    <!-- ২. অ্যাপসমূহ ও Privacy Policy -->
+    <section id="apps-policy" class="panel">
+      <h2>অ্যাপসমূহ ও গোপনীয়তা নীতি</h2>
+      <p>নিচের ট্যাব থেকে অ্যাপ নির্বাচন করুন। গিটহাবে নতুন HTML ফাইল আপলোড করলে শুধু <code>data-file="..."</code> অংশে ফাইলের নাম বসিয়ে দিন।</p>
 
-    <div class="note-box">
-      <strong>যোগাযোগ:</strong> কোনো অ্যাপের গোপনীয়তা নীতি সম্পর্কে প্রশ্ন থাকলে <code>github.com/kibrea-digital-studio</code>-এ যোগাযোগ করুন।
-    </div>
+      <div class="app-tabs" role="tablist">
+        <button class="app-tab-btn active" data-name="Kibrea Video Player" data-file="Terms-Conditions-Privacy-Policy-K,V,P.html">
+          Kibrea Video Player
+        </button>
+        <button class="app-tab-btn" data-name="Honda / Fonda Excavator" data-file="fonda-excavator.html">
+          Honda / Fonda Excavator
+        </button>
+        <button class="app-tab-btn" data-name="Muslim Prayer" data-file="muslim-prayer.html">
+          Muslim Prayer
+        </button>
+        <button class="app-tab-btn" data-name="Kibrea Real Camera" data-file="kibrea-real-camera.html">
+          Kibrea Real Camera
+        </button>
+        <button class="app-tab-btn" data-name="Kibrea Offline YouTube" data-file="kibrea-offline-youtube.html">
+          Kibrea Offline YouTube
+        </button>
+        <button class="app-tab-btn" data-name="Smart Sound Controller" data-file="smart-sound-controller.html">
+          Smart Sound Controller
+        </button>
+      </div>
+
+      <div class="frame-bar">
+        <span id="app-status">বর্তমানে দেখাচ্ছে: Kibrea Video Player</span>
+        <a id="app-direct" href="Terms-Conditions-Privacy-Policy-K,V,P.html" target="_blank" rel="noopener">
+          নতুন ট্যাবে খুলুন ↗
+        </a>
+      </div>
+
+      <iframe id="app-frame" class="policy-frame" src="Terms-Conditions-Privacy-Policy-K,V,P.html" title="App Privacy Policy"></iframe>
+    </section>
+
+    <!-- ৩. যোগাযোগের ঠিকানা -->
+    <section id="contact" class="panel">
+      <h2>যোগাযোগের ঠিকানা</h2>
+      <div class="contact-card">
+        <p><strong>Developed &amp; Maintained by</strong></p>
+        <p><strong>Kibrea Digital Studio</strong></p>
+        <p>Mobile Servicing &amp; Tech Solutions</p>
+        <p>Moshang Bazar, Uzirpur, Barishal</p>
+        <p>
+          Facebook:
+          <a href="https://www.facebook.com/share/1MpouoXEeN/" target="_blank" rel="noopener">
+            https://www.facebook.com/share/1MpouoXEeN/
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ৪. Terms & Conditions -->
+    <section id="terms" class="panel">
+      <h2>Terms &amp; Conditions</h2>
+      <ul>
+        <li>এই ওয়েবসাইট ও অ্যাপগুলোর তথ্য ব্যবহারকারীর সাধারণ ব্যবহার ও সেবার উদ্দেশ্যে প্রদান করা হয়েছে।</li>
+        <li>মেরামত বা সফটওয়্যার সেবার ক্ষেত্রে পূর্বের ডেটা ব্যাকআপ রাখা ব্যবহারকারীর দায়িত্ব হিসেবে বিবেচিত হবে।</li>
+        <li>প্রয়োজনে পূর্বঘোষণা ছাড়াই নীতিমালা বা সেবার বিবরণ হালনাগাদ করা হতে পারে।</li>
+      </ul>
+    </section>
+
+    <footer>
+      Developed &amp; Maintained by Kibrea Digital Studio — Moshang Bazar, Uzirpur, Barishal
+    </footer>
   </div>
 
   <script>
-    const buttons = document.querySelectorAll('.tab-btn');
-    const frame = document.getElementById('policy-frame');
-    const label = document.getElementById('current-app-label');
-    const directLink = document.getElementById('open-direct-link');
+    const mainBtns = document.querySelectorAll('.main-tab-btn');
+    const panels = document.querySelectorAll('.panel');
 
-    function loadPolicy(btn, updateHash = true) {
-      if (!btn) return;
-      const appId = btn.dataset.id;
-      const appName = btn.dataset.name;
-      const fileName = btn.dataset.file;
-
-      buttons.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      frame.src = fileName;
-      label.textContent = 'বর্তমানে দেখাচ্ছে: ' + appName;
-      directLink.href = fileName;
-
+    function openMainPanel(panelId, updateHash = true) {
+      mainBtns.forEach((b) => b.classList.toggle('active', b.dataset.panel === panelId));
+      panels.forEach((p) => p.classList.toggle('active', p.id === panelId));
       if (updateHash) {
-        history.replaceState(null, '', '#' + appId);
+        history.replaceState(null, '', '#' + panelId);
       }
     }
 
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => loadPolicy(btn, true));
+    mainBtns.forEach((btn) => {
+      btn.addEventListener('click', () => openMainPanel(btn.dataset.panel, true));
     });
 
-    const initialHash = location.hash.replace('#', '');
-    if (initialHash) {
-      const matched = document.querySelector(`.tab-btn[data-id="${initialHash}"]`);
-      if (matched) loadPolicy(matched, false);
+    const appBtns = document.querySelectorAll('.app-tab-btn');
+    const appFrame = document.getElementById('app-frame');
+    const appStatus = document.getElementById('app-status');
+    const appDirect = document.getElementById('app-direct');
+
+    appBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        appBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const file = btn.dataset.file;
+        const name = btn.dataset.name;
+        appFrame.src = file;
+        appDirect.href = file;
+        appStatus.textContent = 'বর্তমানে দেখাচ্ছে: ' + name;
+      });
+    });
+
+    const hash = location.hash.replace('#', '');
+    if (hash && document.getElementById(hash)) {
+      openMainPanel(hash, false);
     }
   </script>
 </body>
