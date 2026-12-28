@@ -6,17 +6,17 @@
   <title>Kibrea Digital Studio — Mobile Servicing & Tech Solutions</title>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #eef2f7;
       --surface: #ffffff;
       --primary: #0f172a;
       --accent: #2563eb;
-      --accent-hover: #1d4ed8;
+      --accent-dark: #1d4ed8;
       --text: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
       --soft: #f8fafc;
-      --radius: 14px;
-      --shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
     }
 
     * {
@@ -32,20 +32,20 @@
       line-height: 1.65;
     }
 
-    /* Sticky Navbar */
+    /* Navbar */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 100;
       background: rgba(15, 23, 42, 0.96);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
       color: #ffffff;
       padding: 12px 20px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .nav-inner {
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -54,40 +54,46 @@
       gap: 12px;
     }
 
-    .nav-brand {
+    .brand-link {
+      color: #ffffff;
+      text-decoration: none;
       font-weight: 700;
       font-size: 1.15rem;
-      color: #ffffff;
-      text-decoration: none;
-      letter-spacing: 0.2px;
     }
 
-    .nav-links {
+    .nav-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
-    .nav-links a {
+    .nav-btn {
+      background: transparent;
       color: #e2e8f0;
-      text-decoration: none;
+      border: 1px solid transparent;
+      padding: 7px 13px;
+      border-radius: 9px;
+      cursor: pointer;
       font-size: 0.92rem;
       font-weight: 500;
-      padding: 6px 12px;
-      border-radius: 8px;
-      transition: background 0.2s, color 0.2s;
+      transition: 0.2s ease;
     }
 
-    .nav-links a:hover {
-      background: rgba(255, 255, 255, 0.14);
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
     }
 
-    /* Hero Section */
+    .nav-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Hero */
     .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
       color: #ffffff;
-      padding: 56px 20px 48px;
+      padding: 52px 20px 44px;
       text-align: center;
     }
 
@@ -96,247 +102,222 @@
       margin: 0 auto;
     }
 
-    .hero-badge {
+    .badge {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.16);
       padding: 5px 14px;
       border-radius: 999px;
       font-size: 0.85rem;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .hero h1 {
       margin: 0 0 10px;
-      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-size: clamp(1.85rem, 4vw, 2.65rem);
       line-height: 1.25;
     }
 
     .hero p {
-      margin: 0 auto 24px;
-      max-width: 620px;
-      color: #cbd5e1;
-      font-size: 1.05rem;
+      margin: 0 auto 22px;
+      max-width: 640px;
+      color: #dbeafe;
+      font-size: 1.03rem;
     }
 
     .hero-actions {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     .btn {
-      display: inline-block;
-      padding: 11px 20px;
+      border: none;
       border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.94rem;
       font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
       cursor: pointer;
-      transition: transform 0.15s, background 0.2s;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s ease;
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-      border: none;
+      background: #ffffff;
+      color: var(--primary);
     }
 
     .btn-primary:hover {
-      background: var(--accent-hover);
+      background: #eff6ff;
     }
 
-    .btn-outline {
-      background: transparent;
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.14);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
-    .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.12);
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.24);
     }
 
-    /* Main Container */
+    /* Container */
     .container {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 28px 16px 40px;
+      max-width: 1080px;
+      margin: -24px auto 36px;
+      padding: 0 16px;
     }
 
-    .section {
+    .page-panel {
+      display: none;
       background: var(--surface);
       border-radius: var(--radius);
       padding: 28px;
-      margin-bottom: 24px;
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
     }
 
-    .section-title {
-      margin: 0 0 6px;
+    .page-panel.active {
+      display: block;
+    }
+
+    .section-head {
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head h2 {
+      margin: 0 0 4px;
       font-size: 1.5rem;
       color: var(--primary);
     }
 
-    .section-sub {
-      margin: 0 0 22px;
+    .section-head p {
+      margin: 0;
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
-    /* Services Grid */
+    /* Services */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 16px;
     }
 
-    .service-card {
+    .card {
       background: var(--soft);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 20px;
-      transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    .service-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
-    }
-
-    .service-icon {
-      font-size: 1.8rem;
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .service-card h3 {
-      margin: 0 0 8px;
-      font-size: 1.12rem;
+    .card h3 {
+      margin: 8px 0 8px;
+      font-size: 1.1rem;
       color: var(--primary);
     }
 
-    .service-card p {
+    .card p {
       margin: 0;
       color: var(--muted);
       font-size: 0.94rem;
     }
 
-    /* App Tabs & Privacy Viewer */
+    /* App Tabs */
     .app-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 16px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
     }
 
-    .app-tab-btn {
+    .app-btn {
       border: 1px solid var(--border);
       background: var(--soft);
       color: var(--text);
-      padding: 9px 15px;
+      padding: 9px 14px;
       border-radius: 9px;
       cursor: pointer;
       font-size: 0.92rem;
       font-weight: 500;
-      transition: all 0.15s ease;
     }
 
-    .app-tab-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .app-tab-btn.active {
+    .app-btn.active {
       background: var(--accent);
       color: #ffffff;
       border-color: var(--accent);
     }
 
-    .frame-toolbar {
+    .toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 10px;
       font-size: 0.92rem;
       color: var(--muted);
     }
 
-    .direct-link {
+    .toolbar a {
       color: var(--accent);
       text-decoration: none;
       font-weight: 600;
     }
 
-    .direct-link:hover {
-      text-decoration: underline;
+    .frame-wrap {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+      min-height: 430px;
     }
 
-    .policy-frame {
+    iframe {
       width: 100%;
       height: 62vh;
-      min-height: 400px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #ffffff;
+      min-height: 430px;
+      border: 0;
+      display: block;
     }
 
-    /* Contact Section */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
+    .fallback-box {
+      padding: 24px;
+      background: var(--soft);
+      border-top: 1px solid var(--border);
+      font-size: 0.94rem;
     }
 
-    .contact-box {
+    /* Contact */
+    .contact-card {
       background: var(--soft);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 20px;
+      padding: 22px;
+      line-height: 1.8;
     }
 
-    .contact-box h3 {
-      margin: 0 0 10px;
-      font-size: 1.1rem;
-      color: var(--primary);
-    }
-
-    .contact-box p {
-      margin: 6px 0;
-      color: var(--text);
-      font-size: 0.96rem;
-    }
-
-    .fb-btn {
+    .fb-link {
       display: inline-block;
-      margin-top: 10px;
+      margin-top: 12px;
       background: #1877f2;
       color: #ffffff;
       text-decoration: none;
-      padding: 9px 16px;
-      border-radius: 8px;
+      padding: 10px 18px;
+      border-radius: 9px;
       font-weight: 600;
-      font-size: 0.92rem;
     }
 
-    .fb-btn:hover {
-      background: #166fe5;
-    }
-
-    /* Terms List */
+    /* Terms */
     .terms-list {
       margin: 0;
       padding-left: 20px;
-      color: var(--text);
     }
 
     .terms-list li {
@@ -344,3 +325,228 @@
     }
 
     /* Footer */
+    footer {
+      background: var(--primary);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 0.92rem;
+    }
+
+    footer strong {
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand-link" href="#services" data-nav="services">Kibrea Digital Studio</a>
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-btn active" data-nav="services">সেবাসমূহ</button>
+        <button class="nav-btn" data-nav="apps">অ্যাপসমূহ ও Privacy Policy</button>
+        <button class="nav-btn" data-nav="contact">যোগাযোগের ঠিকানা</button>
+        <button class="nav-btn" data-nav="terms">Terms &amp; Conditions</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="badge">Mobile Servicing &amp; Tech Solutions</span>
+      <h1>Kibrea Digital Studio</h1>
+      <p>
+        মোবাইল সার্ভিসিং, সফটওয়্যার সলিউশন এবং আমাদের তৈরি অ্যাপসমূহের তথ্য, যোগাযোগের ঠিকানা ও প্রাইভেসি পলিসি এক ওয়েবসাইটে।
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" data-nav="apps">Privacy Policy ট্যাব খুলুন</button>
+        <button class="btn btn-ghost" data-nav="contact">যোগাযোগের ঠিকানা</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- সেবাসমূহ -->
+    <section id="panel-services" class="page-panel active">
+      <div class="section-head">
+        <h2>আমাদের সেবাসমূহ</h2>
+        <p>Kibrea Digital Studio-এর নিয়মিত সার্ভিসিং ও ডিজিটাল সাপোর্ট।</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div>🛠️</div>
+          <h3>মোবাইল হার্ডওয়্যার সার্ভিসিং</h3>
+          <p>ডিসপ্লে, চার্জিং পোর্ট/সাব-বোর্ড, ব্যাটারি পরিবর্তন ও সাধারণ সার্কিট ট্রাবলশুটিং।</p>
+        </div>
+        <div class="card">
+          <div>💻</div>
+          <h3>সফটওয়্যার ও সেটআপ</h3>
+          <p>অপারেটিং সিস্টেম সেটআপ, ডেটা ব্যাকআপ সহায়তা ও প্রয়োজনীয় কনফিগারেশন।</p>
+        </div>
+        <div class="card">
+          <div>📱</div>
+          <h3>অ্যান্ড্রয়েড অ্যাপ ও ওয়েব সলিউশন</h3>
+          <p>অফলাইন মিডিয়া প্লেয়ার, সিমুলেশন গেম এবং কাস্টম অ্যাপ্লিকেশন।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- অ্যাপসমূহ ও Privacy Policy -->
+    <section id="panel-apps" class="page-panel">
+      <div class="section-head">
+        <h2>অ্যাপসমূহ ও Privacy Policy</h2>
+        <p>
+          নিচের ট্যাব থেকে অ্যাপ নির্বাচন করুন। গিটহাবে নতুন HTML ফাইল আপলোড করলে শুধু <code>data-file="..."</code> অংশে ফাইলের নাম বসিয়ে দিন।
+        </p>
+      </div>
+
+      <div class="app-tabs">
+        <button class="app-btn active"
+          data-name="Kibrea Video Player"
+          data-file="Terms-Conditions-Privacy-Policy-K,V,P.html"
+          data-summary="অফলাইন ভিডিও ও অডিও প্লেব্যাকের জন্য তৈরি। ডিভাইসের লোকাল ফাইল সরাসরি প্লে হয়।">
+          Kibrea Video Player
+        </button>
+        <button class="app-btn"
+          data-name="Honda / Fonda Excavator"
+          data-file="fonda-excavator.html"
+          data-summary="এক্সকাভেটর সিমুলেশন ও কন্ট্রোল প্র্যাকটিস অ্যাপ।">
+          Honda / Fonda Excavator
+        </button>
+        <button class="app-btn"
+          data-name="Muslim Prayer"
+          data-file="muslim-prayer.html"
+          data-summary="নামাজের সময়সূচি ও প্রয়োজনীয় ইসলামিক রেফারেন্স অ্যাপ।">
+          Muslim Prayer
+        </button>
+        <button class="app-btn"
+          data-name="Kibrea Real Camera"
+          data-file="kibrea-real-camera.html"
+          data-summary="স্বাভাবিক ও কম প্রসেসিংযুক্ত ছবি তোলার ক্যামেরা অ্যাপ।">
+          Kibrea Real Camera
+        </button>
+        <button class="app-btn"
+          data-name="Kibrea Offline YouTube"
+          data-file="kibrea-offline-youtube.html"
+          data-summary="স্থানীয় মিডিয়া ফাইল ক্যাটাগরাইজ ও প্লেব্যাক টুল।">
+          Kibrea Offline YouTube
+        </button>
+        <button class="app-btn"
+          data-name="Smart Sound Controller"
+          data-file="smart-sound-controller.html"
+          data-summary="ভলিউম ও অডিও প্রোফাইল নিয়ন্ত্রণের ইউটিলিটি অ্যাপ।">
+          Smart Sound Controller
+        </button>
+      </div>
+
+      <div class="toolbar">
+        <span id="app-label">বর্তমানে দেখাচ্ছে: <strong>Kibrea Video Player</strong></span>
+        <a id="app-direct" href="Terms-Conditions-Privacy-Policy-K,V,P.html" target="_blank" rel="noopener">
+          নতুন ট্যাবে খুলুন ↗
+        </a>
+      </div>
+
+      <div class="frame-wrap">
+        <iframe id="policy-frame" src="Terms-Conditions-Privacy-Policy-K,V,P.html" title="App Privacy Policy"></iframe>
+        <div class="fallback-box">
+          <strong>সারসংক্ষেপ:</strong> <span id="app-summary">অফলাইন ভিডিও ও অডিও প্লেব্যাকের জন্য তৈরি। ডিভাইসের লোকাল ফাইল সরাসরি প্লে হয়।</span>
+          <br />
+          <small>নোট: কোনো অ্যাপের আলাদা HTML ফাইল এখনো গিটহাবে আপলোড না হয়ে থাকলে ওপরের “নতুন ট্যাবে খুলুন” লিংকে 404 আসতে পারে; ফাইল আপলোড করলেই ভেতরে দেখাবে।</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- যোগাযোগের ঠিকানা -->
+    <section id="panel-contact" class="page-panel">
+      <div class="section-head">
+        <h2>যোগাযোগের ঠিকানা</h2>
+        <p>আমাদের ঠিকানা ও অফিসিয়াল ফেসবুক লিংক।</p>
+      </div>
+      <div class="contact-card">
+        <div><strong>Developed &amp; Maintained by</strong></div>
+        <div><strong>Kibrea Digital Studio</strong></div>
+        <div>Mobile Servicing &amp; Tech Solutions</div>
+        <div>Moshang Bazar, Uzirpur, Barishal</div>
+        <a class="fb-link" href="https://www.facebook.com/share/1MpouoXEeN/" target="_blank" rel="noopener">
+          Facebook Page / Profile খুলুন ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- Terms & Conditions -->
+    <section id="panel-terms" class="page-panel">
+      <div class="section-head">
+        <h2>Terms &amp; Conditions</h2>
+        <p>সেবা ও অ্যাপ ব্যবহারের সাধারণ শর্তাবলি।</p>
+      </div>
+      <ul class="terms-list">
+        <li>এই ওয়েবসাইট ও অ্যাপগুলোর তথ্য সাধারণ ব্যবহার ও সেবার উদ্দেশ্যে প্রদান করা হয়েছে।</li>
+        <li>মেরামত বা সফটওয়্যার সেবার আগে প্রয়োজনীয় ব্যক্তিগত ডেটার ব্যাকআপ রাখা ব্যবহারকারীর দায়িত্ব।</li>
+        <li>প্রয়োজনে পূর্বঘোষণা ছাড়াই নীতিমালা ও সেবার তথ্য হালনাগাদ করা হতে পারে।</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <div><strong>Developed &amp; Maintained by Kibrea Digital Studio</strong></div>
+    <div>Mobile Servicing &amp; Tech Solutions — Moshang Bazar, Uzirpur, Barishal</div>
+  </footer>
+
+  <script>
+    const navButtons = document.querySelectorAll('[data-nav]');
+    const navTabs = document.querySelectorAll('.nav-btn');
+    const panels = document.querySelectorAll('.page-panel');
+
+    function openSection(sectionId, updateHash = true) {
+      const target = document.getElementById('panel-' + sectionId);
+      if (!target) return;
+
+      panels.forEach((p) => p.classList.remove('active'));
+      target.classList.add('active');
+
+      navTabs.forEach((b) => b.classList.toggle('active', b.dataset.nav === sectionId));
+
+      if (updateHash) {
+        history.replaceState(null, '', '#' + sectionId);
+      }
+    }
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openSection(btn.dataset.nav, true);
+      });
+    });
+
+    const appBtns = document.querySelectorAll('.app-btn');
+    const frame = document.getElementById('policy-frame');
+    const appLabel = document.getElementById('app-label');
+    const appDirect = document.getElementById('app-direct');
+    const appSummary = document.getElementById('app-summary');
+
+    appBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        appBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const name = btn.dataset.name;
+        const file = btn.dataset.file;
+        const summary = btn.dataset.summary;
+
+        frame.src = file;
+        appDirect.href = file;
+        appLabel.innerHTML = 'বর্তমানে দেখাচ্ছে: <strong>' + name + '</strong>';
+        appSummary.textContent = summary;
+      });
+    });
+
+    const initialHash = location.hash.replace('#', '');
+    if (initialHash) {
+      openSection(initialHash, false);
+    }
+  </script>
+</body>
+</html>
